@@ -66,7 +66,7 @@ src/
 
 The `onPreBuild` handler:
 1. Checks if enabled via `NETLIFY_EXTENSION_DARTSASS_ENABLED` environment variable
-2. Reads `DART_SASS_VERSION` from build environment (defaults to 1.97.3)
+2. Reads `DART_SASS_VERSION` from build environment (defaults to 1.102.0)
 3. Downloads and installs Dart Sass from GitHub releases
 4. Prepends installation commands to the site's build command
 

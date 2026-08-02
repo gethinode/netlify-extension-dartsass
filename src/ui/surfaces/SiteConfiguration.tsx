@@ -7,6 +7,7 @@ import {
 } from "@netlify/sdk/ui/react/components";
 import { trpc } from "../trpc";
 import { useNetlifySDK } from "@netlify/sdk/ui/react";
+import { DEFAULT_DART_SASS_VERSION } from "../../schema/team-config.js";
 
 export const SiteConfiguration = () => {
   const sdk = useNetlifySDK();
@@ -70,7 +71,7 @@ export const SiteConfiguration = () => {
             <pre>
               <code>
               [build.environment]
-              DART_SASS_VERSION = "1.97.3"
+              DART_SASS_VERSION = "{DEFAULT_DART_SASS_VERSION}"
               </code>
             </pre>
           </p>
