@@ -76,13 +76,17 @@ This extension uses a Netlify build event handler that runs during the `onPreBui
 The installation script downloads and extracts Dart Sass:
 
 ```bash
-curl -sLJO "https://github.com/sass/dart-sass/releases/download/${version}/dart-sass-${version}-linux-x64.tar.gz" && \
-tar -xf dart-sass-${version}-linux-x64.tar.gz && \
-rm "dart-sass-${version}-linux-x64.tar.gz" && \
-export PATH=/opt/build/repo/dart-sass:$PATH
+curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 \
+  -o "dart-sass-${version}-linux-x64.tar.gz" \
+  "https://github.com/sass/dart-sass/releases/download/${version}/dart-sass-${version}-linux-x64.tar.gz" && \
+tar -xzf "dart-sass-${version}-linux-x64.tar.gz" && \
+rm -f "dart-sass-${version}-linux-x64.tar.gz" && \
+export PATH="$PWD/dart-sass:$PATH"
 ```
 
 This ensures Dart Sass is available to tools like Hugo for compiling Sass/SCSS files.
+
+The download deliberately uses `-f` so that an HTTP error fails the build immediately, rather than being written to disk as the tarball and surfacing later as a confusing `gzip: stdin: not in gzip format` from `tar`. `-S` keeps the reason visible despite `-s`, and `--retry` rides out transient GitHub or CDN errors instead of failing the build on the first one.
 
 ## Requirements
 
