@@ -7,7 +7,10 @@ import {
   TeamConfigurationSurface,
 } from "@netlify/sdk/ui/react/components";
 import { useNetlifySDK } from "@netlify/sdk/ui/react";
-import { TeamConfigSchema } from "../../schema/team-config.js";
+import {
+  DEFAULT_DART_SASS_VERSION,
+  TeamConfigSchema,
+} from "../../schema/team-config.js";
 import { trpc } from "../trpc.js";
 import logoImg from "../../assets/netlify-logo.png";
 
@@ -33,7 +36,7 @@ export const TeamConfiguration = () => {
         <Form
           defaultValues={
             teamSettingsQuery.data ?? {
-              dartsassVersion: "1.97.0",
+              dartsassVersion: DEFAULT_DART_SASS_VERSION,
             }
           }
           schema={TeamConfigSchema}

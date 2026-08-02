@@ -40,7 +40,7 @@ Configure the Dart Sass version at the team level:
 
 1. Go to **Team Settings** → **Extensions**
 2. Find **Dart Sass Prebuild Extension**
-3. Set your preferred **Dart Sass Version** (e.g., `1.97.3`)
+3. Set your preferred **Dart Sass Version** (e.g., `1.102.0`)
 4. Click **Save**
 
 This version will be used for all sites in your team that have the extension enabled.
@@ -51,13 +51,13 @@ The extension determines which Dart Sass version to install using this priority:
 
 1. **Build environment variable** - highest priority
 2. **Team configuration** - set via the extension UI
-3. **Default version** (`1.97.3`) - fallback if not configured
+3. **Default version** (`1.102.0`) - fallback if not configured
 
 To override the team configuration for a specific site, set the following variable in your `netlify.toml`:
 
 ```toml
 [build.environment]
-DART_SASS_VERSION = "1.97.3"
+DART_SASS_VERSION = "1.102.0"
 ```
 
 ### Enable/Disable
